@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Aniversário ❤️</title>
+
+<!-- Fonte bonita -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+
+    background:
+    linear-gradient(135deg, #ff9bb3, #ff4d88),
+    url('https://www.transparenttextures.com/patterns/paws.png');
+    background-size: cover, 200px;
+    background-blend-mode: overlay;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    margin-top: 30px;
+}
+
+.mensagem {
+    padding: 15px;
+    font-size: 16px;
+    max-width: 90%;
+    margin: auto;
+    background: rgba(0,0,0,0.35);
+    border-radius: 15px;
+}
+
+.container {
+    margin-top: 30px;
+}
+
+.gift {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100px;
+    height: 100px;
+    margin: 12px;
+    background: white;
+    color: black;
+    border-radius: 20px;
+    font-size: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gift:active {
+    transform: scale(0.9);
+}
+
+#resultado {
+    margin-top: 30px;
+    font-size: 22px;
+    display: none;
+}
+
+.instrucao {
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+/* corações */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: #ff3366;
+    animation: cair linear infinite;
+    font-size: 20px;
+}
+
+@keyframes cair {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Feliz Aniversário, meu amor ❤️</h1>
+
+<div class="mensagem">
+Parabéns, amor! Feliz aniversário ❤️<br><br>
+
+Queria te parabenizar por mais um ano de vida e por todo o tempo que a gente passou juntos. Eu te amo cada vez mais, e a cada dia que passa esse amor só aumenta ainda mais.<br><br>
+
+Quero muito poder comemorar o seu aniversário pessoalmente no próximo ano. Você é uma pessoa muito especial pra mim.<br><br>
+
+Às vezes você fica brava 😅, mas eu amo o seu jeitinho mesmo assim.<br><br>
+
+Aproveita muito o seu dia, amor ❤️
+</div>
+
+<div class="instrucao">
+🎁 Escolha um presente e manda print 😏
+</div>
+
+<div class="container" id="presentes">
+    <div class="gift" onclick="escolher(0)">🎁</div>
+    <div class="gift" onclick="escolher(1)">🎁</div>
+    <div class="gift" onclick="escolher(2)">🎁</div>
+</div>
+
+<div id="resultado"></div>
+
+<script>
+let valores = ["R$ 20 💵", "R$ 40 💰", "R$ 60 💎"];
+let escolhido = false;
+
+function escolher(index) {
+    if (escolhido) return;
+
+    escolhido = true;
+
+    // esconder os presentes
+    document.getElementById("presentes").style.display = "none";
+
+    // mostrar resultado
+    let resultado = document.getElementById("resultado");
+    resultado.style.display = "block";
+    resultado.innerHTML = "🎉 Você ganhou: <br><br><strong>" + valores[index] + "</strong> ❤️";
+}
+
+// corações
+function criarCoracao() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>
